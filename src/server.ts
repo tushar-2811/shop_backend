@@ -40,6 +40,11 @@ async function handleRequest(request: IncomingMessage, response: ServerResponse)
   const collectionPath = "/api/products";
   const itemMatch = pathname.match(/^\/api\/products\/([^/]+)$/);
 
+  if (pathname === "/health" && request.method === "GET") {
+    sendJson(response, 200, { healthy: true });
+    return;
+  }
+
   if (pathname === collectionPath && request.method === "GET") {
     sendJson(response, 200, await readProducts());
     return;

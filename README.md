@@ -19,10 +19,14 @@ All request and response bodies use JSON.
 
 | Method | Path | Description |
 | --- | --- | --- |
+| `GET` | `/health` | Check whether the server is healthy |
 | `GET` | `/api/products` | Read all products |
 | `POST` | `/api/products` | Create a product |
 | `GET` | `/api/products/:id` | Read one product |
 | `PATCH` | `/api/products/:id` | Update one or more product fields |
+
+`GET /health` returns `{"healthy":true}` with HTTP 200 when the server is
+healthy.
 
 Create and update accept `name` (non-empty string), `price` (non-negative
 number), `description` (string), and `stock` (non-negative integer). For

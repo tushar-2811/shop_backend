@@ -1,9 +1,11 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { randomUUID } from "node:crypto";
+import { createRequire } from "node:module";
 import { mutateProducts, readProducts, type Product } from "./products-store.js";
 
 const port = Number(process.env.PORT ?? 3000);
 const maxBodyBytes = 1024 * 1024;
+const { version } = createRequire(import.meta.url)("../package.json") as { version: string };
 
 class HttpError extends Error {
   constructor(
@@ -41,7 +43,7 @@ async function handleRequest(request: IncomingMessage, response: ServerResponse)
   const itemMatch = pathname.match(/^\/api\/products\/([^/]+)$/);
 
   if (pathname === "/health" && request.method === "GET") {
-    sendJson(response, 200, { healthy: true });
+    sendJson(response, 200, { healthy: true, version });
     return;
   }
 

@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
+import { createRequire } from "node:module";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
+const { version } = createRequire(import.meta.url)("../package.json");
 
 test("GET /health returns a healthy status", async (context) => {
   const port = await getAvailablePort();
@@ -18,7 +20,7 @@ test("GET /health returns a healthy status", async (context) => {
   const response = await waitForHealth(server, `http://127.0.0.1:${port}/health`);
 
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { healthy: true });
+  assert.deepEqual(await response.json(), { healthy: true, version });
 });
 
 async function getAvailablePort() {

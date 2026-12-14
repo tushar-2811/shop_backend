@@ -18,7 +18,7 @@ test("GET /health returns a healthy status", async (context) => {
   const response = await waitForHealth(server, `http://127.0.0.1:${port}/health`);
 
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { healthy: true });
+  assert.deepEqual(await response.json(), { healthy: true, version: "1.0.0" });
 });
 
 async function getAvailablePort() {

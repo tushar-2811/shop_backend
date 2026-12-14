@@ -25,8 +25,8 @@ All request and response bodies use JSON.
 | `GET` | `/api/products/:id` | Read one product |
 | `PATCH` | `/api/products/:id` | Update one or more product fields |
 
-`GET /health` returns `{"healthy":true}` with HTTP 200 when the server is
-healthy.
+`GET /health` returns `{"healthy":true,"version":"1.0.0"}` with HTTP 200 when
+the server is healthy. The version matches the package version.
 
 Create and update accept `name` (non-empty string), `price` (non-negative
 number), `description` (string), and `stock` (non-negative integer). For
